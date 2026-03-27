@@ -1,0 +1,16 @@
+# Example: Inference Speed Optimization
+editable_files:
+  - inference.py
+readonly_files:
+  - benchmark.py
+  - model_weights/
+run_command: "python benchmark.py"
+metric:
+  name: tokens_per_second
+  direction: higher_better
+time_budget: 180
+timeout: 360
+branch_prefix: autoresearch
+constraints:
+  - "Output quality degradation < 1%"
+  - "Must produce identical outputs on test set"

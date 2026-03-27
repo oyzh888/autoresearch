@@ -1,0 +1,12 @@
+# Example: LLM Training Optimization (Karpathy-style)
+editable_files:
+  - train.py
+readonly_files:
+  - prepare.py
+run_command: "uv run train.py"
+metric:
+  name: val_bpb
+  direction: lower_better
+time_budget: 300
+timeout: 600
+branch_prefix: autoresearch

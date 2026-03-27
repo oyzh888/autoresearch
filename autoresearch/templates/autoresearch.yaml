@@ -1,0 +1,47 @@
+# AutoResearch Configuration
+# Edit this file to match your project.
+
+# Files the AI agent is allowed to modify
+editable_files:
+  - train.py
+
+# Files the agent must NOT modify (evaluation, data pipeline, etc.)
+readonly_files:
+  - eval.py
+  - data/
+
+# Command to run one experiment
+run_command: "python train.py"
+
+# Metric to optimize
+metric:
+  name: val_loss             # Name as printed in output
+  direction: lower_better    # lower_better or higher_better
+  # Optional: custom extraction command (default: grep "^{name}:" run.log)
+  # extract: 'grep "^val_loss:" run.log'
+
+# Time budget per experiment (seconds)
+time_budget: 300
+
+# Kill experiment after this (seconds), should be > time_budget
+timeout: 600
+
+# Git branch prefix for experiment branches
+branch_prefix: autoresearch
+
+# Optional: constraints the agent must respect
+# constraints:
+#   - "Memory usage must stay under 8GB"
+#   - "All tests must pass"
+
+# Optional: multi-metric (primary decides keep/discard, others are logged)
+# metric:
+#   primary:
+#     name: accuracy
+#     direction: higher_better
+#   secondary:
+#     name: latency_ms
+#     direction: lower_better
+#   constraints:
+#     - name: memory_mb
+#       max: 8000

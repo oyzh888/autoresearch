@@ -1,0 +1,17 @@
+# Example: Trading Strategy Optimization
+editable_files:
+  - strategy.py
+readonly_files:
+  - backtest_engine.py
+  - market_data/
+run_command: "python backtest_engine.py"
+metric:
+  name: sharpe_ratio
+  direction: higher_better
+time_budget: 300
+timeout: 600
+branch_prefix: autoresearch
+constraints:
+  - "max_drawdown must stay below 20%"
+  - "No look-ahead bias (future function)"
+  - "Minimum 100 trades in backtest period"

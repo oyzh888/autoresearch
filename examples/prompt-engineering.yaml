@@ -1,0 +1,16 @@
+# Example: Prompt Engineering Optimization
+editable_files:
+  - prompts.yaml
+readonly_files:
+  - eval_pipeline.py
+  - test_cases.json
+run_command: "python eval_pipeline.py"
+metric:
+  name: accuracy
+  direction: higher_better
+time_budget: 120
+timeout: 300
+branch_prefix: autoresearch
+constraints:
+  - "Total prompt length < 2000 tokens"
+  - "Must not modify eval logic"
